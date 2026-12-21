@@ -1,6 +1,7 @@
-﻿"use client";
+﻿
+"use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const services = [
   {
@@ -157,8 +158,91 @@ const plans = [
   },
 ];
 
+type ThemeMode = "system" | "light" | "dark" | "custom";
+
+const isThemeMode = (value: string | null): value is ThemeMode =>
+  value === "system" ||
+  value === "light" ||
+  value === "dark" ||
+  value === "custom";
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const [theme, setTheme] = useState<ThemeMode>("system");
+  const [customAccent, setCustomAccent] = useState("#42d6c5");
+  const [themeReady, setThemeReady] = useState(false);
+
+  // Read saved preferences without synchronously updating state in an effect.
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("cloudora-theme");
+    const savedAccent = localStorage.getItem("cloudora-accent");
+
+    const timeoutId = window.setTimeout(() => {
+      if (isThemeMode(savedTheme)) {
+        setTheme(savedTheme);
+      }
+
+      if (savedAccent && /^#[0-9a-fA-F]{6}$/.test(savedAccent)) {
+        setCustomAccent(savedAccent);
+      }
+
+      setThemeReady(true);
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
+  }, []);
+
+  // Apply selected theme and watch the operating-system preference.
+  useEffect(() => {
+    if (!themeReady) return;
+
+    const root = document.documentElement;
+    const preference = window.matchMedia(
+      "(prefers-color-scheme: light)"
+    );
+
+    const applyTheme = () => {
+      const resolvedTheme =
+        theme === "system"
+          ? preference.matches
+            ? "light"
+            : "dark"
+          : theme === "custom"
+            ? "dark"
+            : theme;
+
+      const activeAccent =
+        theme === "custom"
+          ? customAccent
+          : resolvedTheme === "light"
+            ? "#087f78"
+            : "#42d6c5";
+
+      root.dataset.theme = theme === "custom" ? "custom" : resolvedTheme;
+      root.style.setProperty("--accent", activeAccent);
+      root.style.setProperty("--accent-dark", activeAccent);
+
+      localStorage.setItem("cloudora-theme", theme);
+      localStorage.setItem("cloudora-accent", customAccent);
+    };
+
+    applyTheme();
+
+    if (theme === "system") {
+      preference.addEventListener("change", applyTheme);
+    }
+
+    return () => {
+      preference.removeEventListener("change", applyTheme);
+    };
+  }, [theme, customAccent, themeReady]);
+
+  const [enquiryStatus, setEnquiryStatus] = useState<
+    "idle" | "sending" | "success" | "error"
+  >("idle");
+
+  const [enquiryMessage, setEnquiryMessage] = useState("");
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -193,7 +277,10 @@ export default function Home() {
             {menuOpen ? "×" : "☰"}
           </button>
 
-          <nav className={`nav-links ${menuOpen ? "nav-open" : ""}`}>
+          <nav
+            className={`nav-links ${menuOpen ? "nav-open" : ""}`}
+            aria-label="Main navigation"
+          >
             {navLinks.map(([label, href]) => (
               <a key={label} href={href} onClick={closeMenu}>
                 {label}
@@ -203,6 +290,41 @@ export default function Home() {
             <a className="nav-cta" href="#contact" onClick={closeMenu}>
               Start a project <span>↗</span>
             </a>
+
+            <div className="theme-controls">
+              <label className="theme-label" htmlFor="cloudora-theme">
+                Theme
+              </label>
+
+              <select
+                id="cloudora-theme"
+                className="theme-select"
+                value={theme}
+                onChange={(event) =>
+                  setTheme(event.target.value as ThemeMode)
+                }
+                aria-label="Choose website theme"
+              >
+                <option value="system">System</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="custom">Custom</option>
+              </select>
+
+              {theme === "custom" && (
+                <label className="theme-color-label">
+                  <span>Accent</span>
+                  <input
+                    type="color"
+                    value={customAccent}
+                    aria-label="Choose custom accent color"
+                    onChange={(event) =>
+                      setCustomAccent(event.target.value)
+                    }
+                  />
+                </label>
+              )}
+            </div>
           </nav>
         </div>
       </header>
@@ -566,7 +688,7 @@ export default function Home() {
         </div>
       </section>
 
-            <section className="contact section" id="contact">
+      <section className="contact section" id="contact">
         <div className="container contact-grid">
           <div>
             <span className="section-label">07 / LET&apos;S CONNECT</span>
@@ -604,22 +726,55 @@ export default function Home() {
 
             <form
               className="enquiry-form"
-              onSubmit={(event) => {
+              onSubmit={async (event) => {
                 event.preventDefault();
-                const data = new FormData(event.currentTarget);
 
-                const message = [
-                  "Hello Cloudora Technologies! I would like to discuss a project.",
-                  "",
-                  `Name: ${data.get("name")}`,
-                  `Email: ${data.get("email")}`,
-                  `Service: ${data.get("service")}`,
-                  `Budget: ${data.get("budget") || "Not specified"}`,
-                  `Project Details: ${data.get("details")}`,
-                ].join("\n");
+                const form = event.currentTarget;
+                const data = new FormData(form);
 
-                const whatsappUrl = `https://wa.me/919313445513?text=${encodeURIComponent(message)}`;
-                window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+                const payload = {
+                  name: String(data.get("name") || ""),
+                  email: String(data.get("email") || ""),
+                  service: String(data.get("service") || ""),
+                  budget: String(data.get("budget") || ""),
+                  details: String(data.get("details") || ""),
+                };
+
+                setEnquiryStatus("sending");
+                setEnquiryMessage("");
+
+                try {
+                  const response = await fetch("/api/enquiry", {
+                    method: "POST",
+                    headers: {
+                      "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify(payload),
+                  });
+
+                  const result = await response.json();
+
+                  if (!response.ok || !result.success) {
+                    throw new Error(
+                      result.message || "Unable to send your enquiry."
+                    );
+                  }
+
+                  setEnquiryStatus("success");
+                  setEnquiryMessage(
+                    result.message ||
+                      "Your enquiry has been submitted successfully."
+                  );
+
+                  form.reset();
+                } catch (error) {
+                  setEnquiryStatus("error");
+                  setEnquiryMessage(
+                    error instanceof Error
+                      ? error.message
+                      : "Something went wrong. Please try again."
+                  );
+                }
               }}
             >
               <label htmlFor="enquiry-name">Full Name</label>
@@ -628,6 +783,7 @@ export default function Home() {
                 name="name"
                 type="text"
                 placeholder="Enter your name"
+                maxLength={100}
                 required
               />
 
@@ -637,27 +793,53 @@ export default function Home() {
                 name="email"
                 type="email"
                 placeholder="you@example.com"
+                maxLength={254}
                 required
               />
 
               <label htmlFor="enquiry-service">Service Required</label>
-              <select id="enquiry-service" name="service" required defaultValue="">
-                <option value="" disabled>Select a service</option>
-                <option value="Website Development">Website Development</option>
-                <option value="E-commerce Solutions">E-commerce Solutions</option>
+              <select
+                id="enquiry-service"
+                name="service"
+                required
+                defaultValue=""
+              >
+                <option value="" disabled>
+                  Select a service
+                </option>
+                <option value="Website Development">
+                  Website Development
+                </option>
+                <option value="E-commerce Solutions">
+                  E-commerce Solutions
+                </option>
                 <option value="Web Application">Web Application</option>
-                <option value="CRM & Business Systems">CRM & Business Systems</option>
-                <option value="Cloud & Deployment">Cloud & Deployment</option>
-                <option value="SaaS Development">SaaS Development</option>
+                <option value="CRM & Business Systems">
+                  CRM & Business Systems
+                </option>
+                <option value="Cloud & Deployment">
+                  Cloud & Deployment
+                </option>
+                <option value="SaaS Development">
+                  SaaS Development
+                </option>
                 <option value="Other">Other</option>
               </select>
 
               <label htmlFor="enquiry-budget">Estimated Budget</label>
-              <select id="enquiry-budget" name="budget" defaultValue="">
+              <select
+                id="enquiry-budget"
+                name="budget"
+                defaultValue=""
+              >
                 <option value="">Select your budget (optional)</option>
                 <option value="Below ₹5,000">Below ₹5,000</option>
-                <option value="₹5,000 – ₹15,000">₹5,000 – ₹15,000</option>
-                <option value="₹15,000 – ₹50,000">₹15,000 – ₹50,000</option>
+                <option value="₹5,000 – ₹15,000">
+                  ₹5,000 – ₹15,000
+                </option>
+                <option value="₹15,000 – ₹50,000">
+                  ₹15,000 – ₹50,000
+                </option>
                 <option value="₹50,000+">₹50,000+</option>
                 <option value="Not decided">Not decided</option>
               </select>
@@ -668,15 +850,34 @@ export default function Home() {
                 name="details"
                 rows={4}
                 placeholder="Tell us what you want to build..."
+                maxLength={5000}
                 required
               />
 
               <button
                 className="button button-primary contact-button"
                 type="submit"
+                disabled={enquiryStatus === "sending"}
               >
-                Continue to WhatsApp <span>↗</span>
+                {enquiryStatus === "sending"
+                  ? "Sending Enquiry..."
+                  : "Submit Enquiry"}
+                <span> ↗</span>
               </button>
+
+              {enquiryMessage && (
+                <p
+                  role={enquiryStatus === "error" ? "alert" : "status"}
+                  aria-live="polite"
+                  style={{
+                    color:
+                      enquiryStatus === "error" ? "#ef4444" : "#16a34a",
+                    marginTop: "12px",
+                  }}
+                >
+                  {enquiryMessage}
+                </p>
+              )}
             </form>
 
             <a
@@ -685,6 +886,7 @@ export default function Home() {
             >
               Send an Email <span>↗</span>
             </a>
+
             <div className="contact-details">
               <p>
                 <strong>Email:</strong>{" "}
@@ -719,7 +921,9 @@ export default function Home() {
                   <small>TECHNOLOGIES</small>
                 </span>
               </a>
+
               <p>Build Smarter. Grow Faster.</p>
+
               <p className="footer-description">
                 Thoughtful websites, applications and digital solutions
                 designed to help businesses grow.
@@ -749,9 +953,11 @@ export default function Home() {
             <div className="footer-column footer-contact">
               <h3>Get in Touch</h3>
               <span>Have a project in mind?</span>
+
               <a href="mailto:siddhipanchal226@gmail.com">
                 siddhipanchal226@gmail.com
               </a>
+
               <a
                 href="https://wa.me/919313445513"
                 target="_blank"
@@ -759,6 +965,7 @@ export default function Home() {
               >
                 +91 93134 45513
               </a>
+
               <a className="footer-cta" href="#contact">
                 Start a project ↗
               </a>
@@ -777,6 +984,3 @@ export default function Home() {
     </main>
   );
 }
-
-
-

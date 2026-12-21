@@ -1168,3 +1168,59 @@ button {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Cloudora project enquiry form */
+.enquiry-form {
+  display: grid;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.enquiry-form label {
+  margin-top: 7px;
+  color: #dce8f2;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.enquiry-form input,
+.enquiry-form select,
+.enquiry-form textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  outline: none;
+  background: #09111f;
+  color: #eef5fa;
+  font: inherit;
+  font-size: 13px;
+}
+
+.enquiry-form input:focus,
+.enquiry-form select:focus,
+.enquiry-form textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(66, 214, 197, 0.12);
+}
+
+.enquiry-form input::placeholder,
+.enquiry-form textarea::placeholder {
+  color: #8292a3;
+}
+
+.enquiry-form textarea {
+  resize: vertical;
+  min-height: 105px;
+}
+
+.enquiry-form select:invalid {
+  color: #8292a3;
+}
+
+.enquiry-form button {
+  cursor: pointer;
+  font: inherit;
+  margin-top: 12px;
+}
+

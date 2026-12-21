@@ -598,26 +598,93 @@ export default function Home() {
             <h3>Let&apos;s talk about your project.</h3>
 
             <p>
-              Choose your preferred way to contact us. Share your idea,
-              project requirements and budget.
+              Tell us a little about your project. We&apos;ll help you plan
+              the next steps.
             </p>
 
-            <a
-              className="button button-primary contact-button"
-              href="https://wa.me/919313445513?text=Hello%20Cloudora%20Technologies%2C%20I%20would%20like%20to%20discuss%20a%20project."
-              target="_blank"
-              rel="noopener noreferrer"
+            <form
+              className="enquiry-form"
+              onSubmit={(event) => {
+                event.preventDefault();
+                const data = new FormData(event.currentTarget);
+
+                const message = [
+                  "Hello Cloudora Technologies! I would like to discuss a project.",
+                  "",
+                  `Name: ${data.get("name")}`,
+                  `Email: ${data.get("email")}`,
+                  `Service: ${data.get("service")}`,
+                  `Budget: ${data.get("budget") || "Not specified"}`,
+                  `Project Details: ${data.get("details")}`,
+                ].join("\n");
+
+                const whatsappUrl = `https://wa.me/919313445513?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+              }}
             >
-              Chat on WhatsApp <span>↗</span>
-            </a>
+              <label htmlFor="enquiry-name">Full Name</label>
+              <input
+                id="enquiry-name"
+                name="name"
+                type="text"
+                placeholder="Enter your name"
+                required
+              />
+
+              <label htmlFor="enquiry-email">Email Address</label>
+              <input
+                id="enquiry-email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                required
+              />
+
+              <label htmlFor="enquiry-service">Service Required</label>
+              <select id="enquiry-service" name="service" required defaultValue="">
+                <option value="" disabled>Select a service</option>
+                <option value="Website Development">Website Development</option>
+                <option value="E-commerce Solutions">E-commerce Solutions</option>
+                <option value="Web Application">Web Application</option>
+                <option value="CRM & Business Systems">CRM & Business Systems</option>
+                <option value="Cloud & Deployment">Cloud & Deployment</option>
+                <option value="SaaS Development">SaaS Development</option>
+                <option value="Other">Other</option>
+              </select>
+
+              <label htmlFor="enquiry-budget">Estimated Budget</label>
+              <select id="enquiry-budget" name="budget" defaultValue="">
+                <option value="">Select your budget (optional)</option>
+                <option value="Below ₹5,000">Below ₹5,000</option>
+                <option value="₹5,000 – ₹15,000">₹5,000 – ₹15,000</option>
+                <option value="₹15,000 – ₹50,000">₹15,000 – ₹50,000</option>
+                <option value="₹50,000+">₹50,000+</option>
+                <option value="Not decided">Not decided</option>
+              </select>
+
+              <label htmlFor="enquiry-details">Project Details</label>
+              <textarea
+                id="enquiry-details"
+                name="details"
+                rows={4}
+                placeholder="Tell us what you want to build..."
+                required
+              />
+
+              <button
+                className="button button-primary contact-button"
+                type="submit"
+              >
+                Continue to WhatsApp <span>↗</span>
+              </button>
+            </form>
 
             <a
-              className="button button-primary contact-button"
+              className="button button-secondary contact-button"
               href="mailto:siddhipanchal226@gmail.com?subject=Cloudora%20Project%20Enquiry"
             >
               Send an Email <span>↗</span>
             </a>
-
             <div className="contact-details">
               <p>
                 <strong>Email:</strong>{" "}
@@ -710,5 +777,6 @@ export default function Home() {
     </main>
   );
 }
+
 
 

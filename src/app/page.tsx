@@ -938,6 +938,10 @@ export default function Home() {
               <a href="#work">Our Work</a>
               <a href="#pricing">Pricing</a>
               <a href="#contact">Contact</a>
+              <h3 style={{ marginTop: "18px" }}>Legal &amp; Policies</h3>
+              <a href="/privacy-policy">Privacy Policy</a>
+              <a href="/terms-and-conditions">Terms &amp; Conditions</a>
+              <a href="/refund-policy">Refund &amp; Cancellation</a>
             </div>
 
             <div className="footer-column">

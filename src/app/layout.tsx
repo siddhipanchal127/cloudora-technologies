@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+    metadataBase: new URL("https://cloudora-technologies.vercel.app"),
   title: {
     default: "Cloudora Technologies | Build Smarter. Grow Faster.",
     template: "%s | Cloudora Technologies",

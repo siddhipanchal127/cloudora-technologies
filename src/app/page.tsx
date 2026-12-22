@@ -9,48 +9,78 @@ const services = [
     icon: "◇",
     title: "Website Development",
     description:
-      "Modern, responsive and professional websites that turn visitors into customers.",
-    tags: ["Business Websites", "Landing Pages", "Corporate Sites"],
+      "Professional, responsive websites that introduce your business, build trust and turn visitors into customers.",
+    tags: [
+      "Business Websites",
+      "Landing Pages",
+      "Portfolio Websites",
+      "Corporate Websites",
+    ],
   },
   {
     number: "02",
     icon: "◫",
-    title: "E-commerce Solutions",
+    title: "E-commerce & Industry Websites",
     description:
-      "Online stores with product catalogues, shopping experiences and management tools.",
-    tags: ["Online Stores", "Product Catalogues", "Admin Panels"],
+      "Beautiful, functional websites tailored to different industries and business needs, from online stores to hospitality.",
+    tags: [
+      "Online Stores",
+      "Cafe & Restaurant Websites",
+      "Hotels & Salons",
+      "Clinics & Local Shops",
+    ],
   },
   {
     number: "03",
-    icon: "⌘",
-    title: "Custom Web Applications",
+    icon: "✳",
+    title: "Graphic Design & Creative",
     description:
-      "Purpose-built applications designed around your business processes and goals.",
-    tags: ["Web Apps", "Dashboards", "Business Tools"],
+      "Creative visual content that helps your brand communicate clearly and stand out across digital and print platforms.",
+    tags: [
+      "Social Media Posters",
+      "Promotional Banners",
+      "Festival Designs",
+      "Menus & Brochures",
+    ],
   },
   {
     number: "04",
-    icon: "◈",
-    title: "CRM & Business Systems",
+    icon: "✦",
+    title: "Logo & Brand Identity",
     description:
-      "Organise customer information, manage workflows and simplify everyday operations.",
-    tags: ["CRM", "Lead Management", "Automation"],
+      "Build a recognisable brand identity with thoughtful designs that represent your business and its personality.",
+    tags: [
+      "Logo Design",
+      "Brand Identity",
+      "Business Cards",
+      "Marketing Creatives",
+    ],
   },
   {
     number: "05",
-    icon: "✦",
-    title: "Cloud & Deployment",
+    icon: "⌘",
+    title: "Custom Web Applications",
     description:
-      "Deployment guidance and cloud solutions to help your digital products go live.",
-    tags: ["Cloud Hosting", "AWS", "Deployment"],
+      "Purpose-built digital applications and business systems designed around your workflows and requirements.",
+    tags: [
+      "Web Applications",
+      "CRM Systems",
+      "Admin Dashboards",
+      "Business Portals",
+    ],
   },
   {
     number: "06",
-    icon: "✳",
-    title: "SaaS Product Development",
+    icon: "◈",
+    title: "Business Automation & Digital Solutions",
     description:
-      "Turn your software idea into a structured, scalable subscription-based product.",
-    tags: ["SaaS", "MVP", "Product Development"],
+      "Simplify everyday business operations with useful integrations, booking systems and digital workflows.",
+    tags: [
+      "Enquiry Forms",
+      "WhatsApp Integration",
+      "Booking Systems",
+      "Business Automation",
+    ],
   },
 ];
 
@@ -114,7 +144,7 @@ const plans = [
   {
     name: "Starter",
     description:
-      "For individuals and small businesses building their online presence.",
+      "For individuals, professionals and small businesses building their online presence.",
     price: "₹5,000",
     suffix: "starting from",
     features: [
@@ -144,15 +174,15 @@ const plans = [
   {
     name: "Custom",
     description:
-      "For businesses with unique workflows and application requirements.",
+      "For unique websites, creative projects and advanced digital requirements.",
     price: "Let's talk",
     suffix: "custom quotation",
     features: [
       "Custom project scope",
       "Web applications",
+      "Logo & graphic design",
       "CRM and dashboards",
       "API integrations",
-      "Database integration",
       "Deployment planning",
     ],
   },
@@ -173,7 +203,6 @@ export default function Home() {
   const [customAccent, setCustomAccent] = useState("#42d6c5");
   const [themeReady, setThemeReady] = useState(false);
 
-  // Read saved preferences without synchronously updating state in an effect.
   useEffect(() => {
     const savedTheme = localStorage.getItem("cloudora-theme");
     const savedAccent = localStorage.getItem("cloudora-accent");
@@ -193,7 +222,6 @@ export default function Home() {
     return () => window.clearTimeout(timeoutId);
   }, []);
 
-  // Apply selected theme and watch the operating-system preference.
   useEffect(() => {
     if (!themeReady) return;
 
@@ -336,18 +364,19 @@ export default function Home() {
           <div className="hero-content">
             <div className="eyebrow">
               <span className="status-dot" />
-              YOUR DIGITAL GROWTH PARTNER
+              DIGITAL SOLUTIONS & CREATIVE DESIGN
             </div>
 
             <h1>
-              Ideas into
+              Your ideas.
               <br />
-              <span>digital reality.</span>
+              <span>Our creativity.</span>
             </h1>
 
             <p className="hero-description">
-              We build modern websites, intelligent applications and digital
-              solutions that help businesses move forward.
+              From professional websites and brand designs to smart digital
+              solutions, we help businesses, professionals and individuals
+              bring their ideas to life.
             </p>
 
             <div className="hero-actions">
@@ -396,7 +425,7 @@ export default function Home() {
             </div>
 
             <div className="visual-caption">
-              TECHNOLOGY MEETS POSSIBILITY
+              TECHNOLOGY MEETS CREATIVITY
             </div>
           </div>
         </div>
@@ -413,23 +442,25 @@ export default function Home() {
           <div>
             <span className="section-label">01 / WHO WE ARE</span>
             <h2>
-              Technology should
+              Every idea deserves
               <br />
-              <span>move you forward.</span>
+              <span>a digital presence.</span>
             </h2>
           </div>
 
           <div className="intro-copy">
             <p>
-              Cloudora Technologies is an emerging digital development studio
-              focused on helping businesses turn ideas into useful digital
-              experiences.
+              Cloudora Technologies is an independently operated digital
+              development and creative services brand focused on helping
+              businesses, professionals and individuals build their presence
+              online.
             </p>
 
             <p>
-              From professional websites to custom software, our approach is
-              simple: understand the problem, build thoughtfully and focus on
-              solutions that create real value.
+              Whether you run a cafe, restaurant, hotel, salon, clinic,
+              retail shop, startup or professional practice, we aim to provide
+              thoughtful websites, creative designs and practical digital
+              solutions based on your requirements.
             </p>
 
             <a className="text-link" href="#services">
@@ -445,15 +476,16 @@ export default function Home() {
             <div>
               <span className="section-label">02 / WHAT WE DO</span>
               <h2>
-                Digital solutions.
+                Creative ideas.
                 <br />
-                <span>Real possibilities.</span>
+                <span>Digital possibilities.</span>
               </h2>
             </div>
 
             <p>
-              Practical technology services designed to help businesses
-              establish, improve and grow their digital presence.
+              From your first logo to a complete business website, our
+              services cover creative design, web development and digital
+              solutions for different industries and needs.
             </p>
           </div>
 
@@ -676,9 +708,9 @@ export default function Home() {
             </p>
 
             <p>
-              I am building this studio one project at a time, with a focus
+              I am building this brand one project at a time, with a focus
               on continuous learning, honest communication and meaningful
-              technology.
+              creative and digital work.
             </p>
 
             <span className="founder-signature">
@@ -700,15 +732,16 @@ export default function Home() {
             </h2>
 
             <p>
-              Have a website idea or need a digital solution for your business?
-              Get in touch with Cloudora Technologies. Tell us about your
-              requirements and we will discuss the next steps.
+              Need a website for your business, a logo for your brand,
+              creative posters for your promotions or a digital solution
+              for your workflow? Tell us what you have in mind and we will
+              discuss the next steps.
             </p>
 
             <div className="contact-points">
               <span>✳ India & International enquiries</span>
-              <span>✳ Websites · Applications · Digital solutions</span>
-              <span>✳ Affordable project-based pricing</span>
+              <span>✳ Websites · Design · Branding · Digital solutions</span>
+              <span>✳ Project-based pricing</span>
             </div>
           </div>
 
@@ -810,18 +843,20 @@ export default function Home() {
                 <option value="Website Development">
                   Website Development
                 </option>
-                <option value="E-commerce Solutions">
-                  E-commerce Solutions
+                <option value="E-commerce & Industry Websites">
+                  E-commerce & Industry Websites
                 </option>
-                <option value="Web Application">Web Application</option>
-                <option value="CRM & Business Systems">
-                  CRM & Business Systems
+                <option value="Graphic Design & Creative">
+                  Graphic Design & Creative
                 </option>
-                <option value="Cloud & Deployment">
-                  Cloud & Deployment
+                <option value="Logo & Brand Identity">
+                  Logo & Brand Identity
                 </option>
-                <option value="SaaS Development">
-                  SaaS Development
+                <option value="Custom Web Applications">
+                  Custom Web Applications
+                </option>
+                <option value="Business Automation & Digital Solutions">
+                  Business Automation & Digital Solutions
                 </option>
                 <option value="Other">Other</option>
               </select>
@@ -849,7 +884,7 @@ export default function Home() {
                 id="enquiry-details"
                 name="details"
                 rows={4}
-                placeholder="Tell us what you want to build..."
+                placeholder="Tell us what you want to build or design..."
                 maxLength={5000}
                 required
               />
@@ -925,8 +960,8 @@ export default function Home() {
               <p>Build Smarter. Grow Faster.</p>
 
               <p className="footer-description">
-                Thoughtful websites, applications and digital solutions
-                designed to help businesses grow.
+                Creative design, professional websites and practical digital
+                solutions for businesses, professionals and individuals.
               </p>
             </div>
 
@@ -947,11 +982,11 @@ export default function Home() {
             <div className="footer-column">
               <h3>Our Services</h3>
               <a href="#services">Website Development</a>
-              <a href="#services">E-commerce Solutions</a>
-              <a href="#services">Web Applications</a>
-              <a href="#services">CRM &amp; Business Systems</a>
-              <a href="#services">Cloud &amp; Deployment</a>
-              <a href="#services">SaaS Development</a>
+              <a href="#services">E-commerce & Industry Websites</a>
+              <a href="#services">Graphic Design & Creative</a>
+              <a href="#services">Logo & Brand Identity</a>
+              <a href="#services">Custom Web Applications</a>
+              <a href="#services">Business Automation</a>
             </div>
 
             <div className="footer-column footer-contact">

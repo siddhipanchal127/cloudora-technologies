@@ -1,7 +1,7 @@
 ﻿
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const services = [
   {
@@ -9,78 +9,48 @@ const services = [
     icon: "◇",
     title: "Website Development",
     description:
-      "Professional, responsive websites that introduce your business, build trust and turn visitors into customers.",
-    tags: [
-      "Business Websites",
-      "Landing Pages",
-      "Portfolio Websites",
-      "Corporate Websites",
-    ],
+      "Modern, responsive and professional websites that turn visitors into customers.",
+    tags: ["Business Websites", "Landing Pages", "Corporate Sites"],
   },
   {
     number: "02",
     icon: "◫",
-    title: "E-commerce & Industry Websites",
+    title: "E-commerce Solutions",
     description:
-      "Beautiful, functional websites tailored to different industries and business needs, from online stores to hospitality.",
-    tags: [
-      "Online Stores",
-      "Cafe & Restaurant Websites",
-      "Hotels & Salons",
-      "Clinics & Local Shops",
-    ],
+      "Online stores with product catalogues, shopping experiences and management tools.",
+    tags: ["Online Stores", "Product Catalogues", "Admin Panels"],
   },
   {
     number: "03",
-    icon: "✳",
-    title: "Graphic Design & Creative",
-    description:
-      "Creative visual content that helps your brand communicate clearly and stand out across digital and print platforms.",
-    tags: [
-      "Social Media Posters",
-      "Promotional Banners",
-      "Festival Designs",
-      "Menus & Brochures",
-    ],
-  },
-  {
-    number: "04",
-    icon: "✦",
-    title: "Logo & Brand Identity",
-    description:
-      "Build a recognisable brand identity with thoughtful designs that represent your business and its personality.",
-    tags: [
-      "Logo Design",
-      "Brand Identity",
-      "Business Cards",
-      "Marketing Creatives",
-    ],
-  },
-  {
-    number: "05",
     icon: "⌘",
     title: "Custom Web Applications",
     description:
-      "Purpose-built digital applications and business systems designed around your workflows and requirements.",
-    tags: [
-      "Web Applications",
-      "CRM Systems",
-      "Admin Dashboards",
-      "Business Portals",
-    ],
+      "Purpose-built applications designed around your business processes and goals.",
+    tags: ["Web Apps", "Dashboards", "Business Tools"],
+  },
+  {
+    number: "04",
+    icon: "◈",
+    title: "CRM & Business Systems",
+    description:
+      "Organise customer information, manage workflows and simplify everyday operations.",
+    tags: ["CRM", "Lead Management", "Automation"],
+  },
+  {
+    number: "05",
+    icon: "✦",
+    title: "Cloud & Deployment",
+    description:
+      "Deployment guidance and cloud solutions to help your digital products go live.",
+    tags: ["Cloud Hosting", "AWS", "Deployment"],
   },
   {
     number: "06",
-    icon: "◈",
-    title: "Business Automation & Digital Solutions",
+    icon: "✳",
+    title: "SaaS Product Development",
     description:
-      "Simplify everyday business operations with useful integrations, booking systems and digital workflows.",
-    tags: [
-      "Enquiry Forms",
-      "WhatsApp Integration",
-      "Booking Systems",
-      "Business Automation",
-    ],
+      "Turn your software idea into a structured, scalable subscription-based product.",
+    tags: ["SaaS", "MVP", "Product Development"],
   },
 ];
 
@@ -144,7 +114,7 @@ const plans = [
   {
     name: "Starter",
     description:
-      "For individuals, professionals and small businesses building their online presence.",
+      "For individuals and small businesses building their online presence.",
     price: "₹5,000",
     suffix: "starting from",
     features: [
@@ -174,97 +144,77 @@ const plans = [
   {
     name: "Custom",
     description:
-      "For unique websites, creative projects and advanced digital requirements.",
+      "For businesses with unique workflows and application requirements.",
     price: "Let's talk",
     suffix: "custom quotation",
     features: [
       "Custom project scope",
       "Web applications",
-      "Logo & graphic design",
       "CRM and dashboards",
       "API integrations",
+      "Database integration",
       "Deployment planning",
     ],
   },
 ];
 
-type ThemeMode = "system" | "light" | "dark" | "custom";
-
-const isThemeMode = (value: string | null): value is ThemeMode =>
-  value === "system" ||
-  value === "light" ||
-  value === "dark" ||
-  value === "custom";
+const additionalPrices = [
+  {
+    name: "Graphic Design",
+    description: "Creative designs for businesses, events and promotions.",
+    items: [
+      ["Social Media Post Design", "₹199"],
+      ["Festival Poster", "₹249"],
+      ["Promotional Banner", "₹299"],
+      ["Visiting Card Design", "₹299"],
+      ["Flyer Design", "₹399"],
+      ["Menu Design", "₹499"],
+      ["Brochure Design", "₹799"],
+    ],
+  },
+  {
+    name: "Logo & Brand Identity",
+    description: "Build a recognisable and consistent brand identity.",
+    items: [
+      ["Basic Logo Design", "₹999"],
+      ["Professional Logo Design", "₹1,499"],
+      ["Logo + Visiting Card", "₹1,499"],
+      ["Brand Identity Kit", "₹2,499"],
+    ],
+  },
+  {
+    name: "Social Media Packages",
+    description: "Monthly creative design packages for your business.",
+    items: [
+      ["8 Designs / Month", "₹1,499"],
+      ["15 Designs / Month", "₹2,499"],
+      ["25 Designs / Month", "₹3,999"],
+    ],
+  },
+  {
+    name: "Specialised Website Solutions",
+    description: "Website options for different business types.",
+    items: [
+      ["Restaurant / Cafe Website", "₹4,999"],
+      ["E-commerce Website", "₹8,999"],
+      ["Booking System", "₹2,999"],
+    ],
+  },
+  {
+    name: "Business Tools & Integrations",
+    description: "Digital tools to simplify everyday business operations.",
+    items: [
+      ["WhatsApp Integration", "₹499"],
+      ["Enquiry Form Integration", "₹499"],
+      ["Admin Dashboard", "₹5,999"],
+      ["Basic CRM", "₹9,999"],
+      ["Custom Web Application", "₹12,999 onwards"],
+    ],
+  },
+];
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const [theme, setTheme] = useState<ThemeMode>("system");
-  const [customAccent, setCustomAccent] = useState("#42d6c5");
-  const [themeReady, setThemeReady] = useState(false);
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("cloudora-theme");
-    const savedAccent = localStorage.getItem("cloudora-accent");
-
-    const timeoutId = window.setTimeout(() => {
-      if (isThemeMode(savedTheme)) {
-        setTheme(savedTheme);
-      }
-
-      if (savedAccent && /^#[0-9a-fA-F]{6}$/.test(savedAccent)) {
-        setCustomAccent(savedAccent);
-      }
-
-      setThemeReady(true);
-    }, 0);
-
-    return () => window.clearTimeout(timeoutId);
-  }, []);
-
-  useEffect(() => {
-    if (!themeReady) return;
-
-    const root = document.documentElement;
-    const preference = window.matchMedia(
-      "(prefers-color-scheme: light)"
-    );
-
-    const applyTheme = () => {
-      const resolvedTheme =
-        theme === "system"
-          ? preference.matches
-            ? "light"
-            : "dark"
-          : theme === "custom"
-            ? "dark"
-            : theme;
-
-      const activeAccent =
-        theme === "custom"
-          ? customAccent
-          : resolvedTheme === "light"
-            ? "#087f78"
-            : "#42d6c5";
-
-      root.dataset.theme = theme === "custom" ? "custom" : resolvedTheme;
-      root.style.setProperty("--accent", activeAccent);
-      root.style.setProperty("--accent-dark", activeAccent);
-
-      localStorage.setItem("cloudora-theme", theme);
-      localStorage.setItem("cloudora-accent", customAccent);
-    };
-
-    applyTheme();
-
-    if (theme === "system") {
-      preference.addEventListener("change", applyTheme);
-    }
-
-    return () => {
-      preference.removeEventListener("change", applyTheme);
-    };
-  }, [theme, customAccent, themeReady]);
 
   const [enquiryStatus, setEnquiryStatus] = useState<
     "idle" | "sending" | "success" | "error"
@@ -280,6 +230,7 @@ export default function Home() {
     ["Services", "#services"],
     ["Work", "#work"],
     ["Pricing", "#pricing"],
+    ["Affordable Services", "#service-pricing"],
     ["Contact", "#contact"],
   ];
 
@@ -305,10 +256,7 @@ export default function Home() {
             {menuOpen ? "×" : "☰"}
           </button>
 
-          <nav
-            className={`nav-links ${menuOpen ? "nav-open" : ""}`}
-            aria-label="Main navigation"
-          >
+          <nav className={`nav-links ${menuOpen ? "nav-open" : ""}`}>
             {navLinks.map(([label, href]) => (
               <a key={label} href={href} onClick={closeMenu}>
                 {label}
@@ -318,41 +266,6 @@ export default function Home() {
             <a className="nav-cta" href="#contact" onClick={closeMenu}>
               Start a project <span>↗</span>
             </a>
-
-            <div className="theme-controls">
-              <label className="theme-label" htmlFor="cloudora-theme">
-                Theme
-              </label>
-
-              <select
-                id="cloudora-theme"
-                className="theme-select"
-                value={theme}
-                onChange={(event) =>
-                  setTheme(event.target.value as ThemeMode)
-                }
-                aria-label="Choose website theme"
-              >
-                <option value="system">System</option>
-                <option value="light">Light</option>
-                <option value="dark">Dark</option>
-                <option value="custom">Custom</option>
-              </select>
-
-              {theme === "custom" && (
-                <label className="theme-color-label">
-                  <span>Accent</span>
-                  <input
-                    type="color"
-                    value={customAccent}
-                    aria-label="Choose custom accent color"
-                    onChange={(event) =>
-                      setCustomAccent(event.target.value)
-                    }
-                  />
-                </label>
-              )}
-            </div>
           </nav>
         </div>
       </header>
@@ -364,19 +277,18 @@ export default function Home() {
           <div className="hero-content">
             <div className="eyebrow">
               <span className="status-dot" />
-              DIGITAL SOLUTIONS & CREATIVE DESIGN
+              YOUR DIGITAL GROWTH PARTNER
             </div>
 
             <h1>
-              Your ideas.
+              Ideas into
               <br />
-              <span>Our creativity.</span>
+              <span>digital reality.</span>
             </h1>
 
             <p className="hero-description">
-              From professional websites and brand designs to smart digital
-              solutions, we help businesses, professionals and individuals
-              bring their ideas to life.
+              We build modern websites, intelligent applications and digital
+              solutions that help businesses move forward.
             </p>
 
             <div className="hero-actions">
@@ -425,7 +337,7 @@ export default function Home() {
             </div>
 
             <div className="visual-caption">
-              TECHNOLOGY MEETS CREATIVITY
+              TECHNOLOGY MEETS POSSIBILITY
             </div>
           </div>
         </div>
@@ -442,25 +354,23 @@ export default function Home() {
           <div>
             <span className="section-label">01 / WHO WE ARE</span>
             <h2>
-              Every idea deserves
+              Technology should
               <br />
-              <span>a digital presence.</span>
+              <span>move you forward.</span>
             </h2>
           </div>
 
           <div className="intro-copy">
             <p>
-              Cloudora Technologies is an independently operated digital
-              development and creative services brand focused on helping
-              businesses, professionals and individuals build their presence
-              online.
+              Cloudora Technologies is an emerging digital development studio
+              focused on helping businesses turn ideas into useful digital
+              experiences.
             </p>
 
             <p>
-              Whether you run a cafe, restaurant, hotel, salon, clinic,
-              retail shop, startup or professional practice, we aim to provide
-              thoughtful websites, creative designs and practical digital
-              solutions based on your requirements.
+              From professional websites to custom software, our approach is
+              simple: understand the problem, build thoughtfully and focus on
+              solutions that create real value.
             </p>
 
             <a className="text-link" href="#services">
@@ -476,16 +386,15 @@ export default function Home() {
             <div>
               <span className="section-label">02 / WHAT WE DO</span>
               <h2>
-                Creative ideas.
+                Digital solutions.
                 <br />
-                <span>Digital possibilities.</span>
+                <span>Real possibilities.</span>
               </h2>
             </div>
 
             <p>
-              From your first logo to a complete business website, our
-              services cover creative design, web development and digital
-              solutions for different industries and needs.
+              Practical technology services designed to help businesses
+              establish, improve and grow their digital presence.
             </p>
           </div>
 
@@ -620,7 +529,7 @@ export default function Home() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <span className="section-label">05 / START A PROJECT</span>
+              <span className="section-label">05 / WEBSITE PACKAGES</span>
               <h2>
                 A starting point
                 <br />
@@ -629,8 +538,8 @@ export default function Home() {
             </div>
 
             <p>
-              Indicative starting prices. Final quotations depend on scope,
-              features, integrations and delivery requirements.
+              Website package starting prices. Final quotations depend on
+              scope, features, integrations and delivery requirements.
             </p>
           </div>
 
@@ -682,7 +591,81 @@ export default function Home() {
         </div>
       </section>
 
+      <section
+        className="pricing additional-pricing section"
+        id="service-pricing"
+      >
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <span className="section-label">06 / CREATIVE & DIGITAL SERVICES</span>
+              <h2>
+                More ways to
+                <br />
+                <span>grow your business.</span>
+              </h2>
+            </div>
+
+            <p>
+              Affordable starting rates for creative designs, branding,
+              social media and additional digital solutions.
+            </p>
+          </div>
+
+          <div className="pricing-grid">
+            {additionalPrices.map((category) => (
+              <article className="pricing-card" key={category.name}>
+                <h3>{category.name}</h3>
+                <p>{category.description}</p>
+
+                <div className="plan-divider" />
+
+                <span className="features-label">STARTING PRICES</span>
+
+                <ul>
+                  {category.items.map(([item, price]) => (
+                    <li
+                      key={item}
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "flex-start",
+                        gap: "12px",
+                      }}
+                    >
+                      <span style={{ flex: 1 }}>{item}</span>
+                      <strong style={{ whiteSpace: "nowrap" }}>
+                        {price}
+                      </strong>
+                    </li>
+                  ))}
+                </ul>
+
+                <a
+                  className="button button-secondary plan-button"
+                  href="#contact"
+                >
+                  Enquire now ↗
+                </a>
+              </article>
+            ))}
+          </div>
+
+          <p className="portfolio-note">
+            All prices are indicative starting rates. Final pricing depends
+            on design complexity, content, features and agreed project scope.
+            Each package includes only the deliverables and revision rounds
+            confirmed before work begins. Monthly social media packages cover
+            design deliverables only unless posting or account management is
+            separately agreed. Domain, hosting, printing, paid assets,
+            subscriptions, third-party services and applicable taxes are
+            charged separately.
+          </p>
+        </div>
+      </section>
+
       <section className="founder section">
+      
         <div className="container founder-grid">
           <div className="founder-mark">
             <span>YOUR</span>
@@ -692,7 +675,7 @@ export default function Home() {
 
           <div className="founder-copy">
             <span className="section-label">
-              06 / THE FOUNDER&apos;S NOTE
+              07 / THE FOUNDER&apos;S NOTE
             </span>
 
             <h2>
@@ -708,9 +691,9 @@ export default function Home() {
             </p>
 
             <p>
-              I am building this brand one project at a time, with a focus
+              I am building this studio one project at a time, with a focus
               on continuous learning, honest communication and meaningful
-              creative and digital work.
+              technology.
             </p>
 
             <span className="founder-signature">
@@ -723,7 +706,7 @@ export default function Home() {
       <section className="contact section" id="contact">
         <div className="container contact-grid">
           <div>
-            <span className="section-label">07 / LET&apos;S CONNECT</span>
+            <span className="section-label">08 / LET&apos;S CONNECT</span>
 
             <h2>
               Have an idea?
@@ -732,16 +715,15 @@ export default function Home() {
             </h2>
 
             <p>
-              Need a website for your business, a logo for your brand,
-              creative posters for your promotions or a digital solution
-              for your workflow? Tell us what you have in mind and we will
-              discuss the next steps.
+              Have a website idea or need a digital solution for your business?
+              Get in touch with Cloudora Technologies. Tell us about your
+              requirements and we will discuss the next steps.
             </p>
 
             <div className="contact-points">
               <span>✳ India & International enquiries</span>
-              <span>✳ Websites · Design · Branding · Digital solutions</span>
-              <span>✳ Project-based pricing</span>
+              <span>✳ Websites · Applications · Digital solutions</span>
+              <span>✳ Affordable project-based pricing</span>
             </div>
           </div>
 
@@ -843,21 +825,40 @@ export default function Home() {
                 <option value="Website Development">
                   Website Development
                 </option>
-                <option value="E-commerce & Industry Websites">
-                  E-commerce & Industry Websites
+                <option value="E-commerce Solutions">
+                  E-commerce Solutions
                 </option>
-                <option value="Graphic Design & Creative">
-                  Graphic Design & Creative
+                <option value="Web Application">Web Application</option>
+                <option value="CRM & Business Systems">
+                  CRM & Business Systems
                 </option>
+                <option value="Cloud & Deployment">
+                  Cloud & Deployment
+                </option>
+                <option value="SaaS Development">
+                  SaaS Development
+                </option>
+                <option value="Graphic Design">Graphic Design</option>
                 <option value="Logo & Brand Identity">
                   Logo & Brand Identity
                 </option>
-                <option value="Custom Web Applications">
-                  Custom Web Applications
+                <option value="Social Media Design">
+                  Social Media Design
                 </option>
-                <option value="Business Automation & Digital Solutions">
-                  Business Automation & Digital Solutions
+                <option value="Restaurant / Cafe Website">
+                  Restaurant / Cafe Website
                 </option>
+                <option value="Visiting Card Design">Visiting Card Design</option>
+                <option value="Flyer / Menu / Brochure Design">
+                  Flyer / Menu / Brochure Design
+                </option>
+                <option value="Social Media Design Package">
+                  Social Media Design Package
+                </option>
+                <option value="Booking System">Booking System</option>
+                <option value="WhatsApp Integration">WhatsApp Integration</option>
+                <option value="Admin Dashboard">Admin Dashboard</option>
+                <option value="Basic CRM">Basic CRM</option>
                 <option value="Other">Other</option>
               </select>
 
@@ -884,7 +885,7 @@ export default function Home() {
                 id="enquiry-details"
                 name="details"
                 rows={4}
-                placeholder="Tell us what you want to build or design..."
+                placeholder="Tell us what you want to build..."
                 maxLength={5000}
                 required
               />
@@ -902,7 +903,9 @@ export default function Home() {
 
               {enquiryMessage && (
                 <p
-                  role={enquiryStatus === "error" ? "alert" : "status"}
+                  role={
+                    enquiryStatus === "error" ? "alert" : "status"
+                  }
                   aria-live="polite"
                   style={{
                     color:
@@ -960,8 +963,8 @@ export default function Home() {
               <p>Build Smarter. Grow Faster.</p>
 
               <p className="footer-description">
-                Creative design, professional websites and practical digital
-                solutions for businesses, professionals and individuals.
+                Thoughtful websites, applications and digital solutions
+                designed to help businesses grow.
               </p>
             </div>
 
@@ -971,22 +974,19 @@ export default function Home() {
               <a href="#about">About</a>
               <a href="#services">Services</a>
               <a href="#work">Our Work</a>
-              <a href="#pricing">Pricing</a>
+              <a href="#pricing">Website Packages</a>
+              <a href="#service-pricing">Affordable Services</a>
               <a href="#contact">Contact</a>
-              <h3 style={{ marginTop: "18px" }}>Legal &amp; Policies</h3>
-              <a href="/privacy-policy">Privacy Policy</a>
-              <a href="/terms-and-conditions">Terms &amp; Conditions</a>
-              <a href="/refund-policy">Refund &amp; Cancellation</a>
             </div>
 
             <div className="footer-column">
               <h3>Our Services</h3>
               <a href="#services">Website Development</a>
-              <a href="#services">E-commerce & Industry Websites</a>
-              <a href="#services">Graphic Design & Creative</a>
-              <a href="#services">Logo & Brand Identity</a>
-              <a href="#services">Custom Web Applications</a>
-              <a href="#services">Business Automation</a>
+              <a href="#services">E-commerce Solutions</a>
+              <a href="#services">Web Applications</a>
+              <a href="#services">CRM &amp; Business Systems</a>
+              <a href="#services">Cloud &amp; Deployment</a>
+              <a href="#services">SaaS Development</a>
             </div>
 
             <div className="footer-column footer-contact">

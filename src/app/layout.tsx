@@ -45,8 +45,15 @@ export const metadata: Metadata = {
     siteName: "Cloudora Technologies",
     locale: "en_IN",
     type: "website",
+    images: [
+  {
+    url: "/og-image.png",
+    alt: "Cloudora Technologies - Build Smarter. Grow Faster.",
+  },
+],
   },
   twitter: {
+    images: ["/og-image.png"],
     card: "summary_large_image",
     title: "Cloudora Technologies | Build Smarter. Grow Faster.",
     description:

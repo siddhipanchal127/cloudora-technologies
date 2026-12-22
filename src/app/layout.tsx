@@ -26,6 +26,9 @@ export const metadata: Metadata = {
   creator: "Cloudora Technologies",
   publisher: "Cloudora Technologies",
   category: "technology",
+  verification: {
+  google: "jPuEVOhkHHeHW1IWnKJ1MpXe9_zIXZ5Sc-ogPKYo7RM",
+},
   robots: {
     index: true,
     follow: true,

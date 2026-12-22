@@ -1,7 +1,7 @@
 ﻿
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const services = [
   {
@@ -213,8 +213,65 @@ const additionalPrices = [
   },
 ];
 
+type ThemeMode = "system" | "light" | "dark" | "custom";
+
+const isThemeMode = (value: string | null): value is ThemeMode =>
+  value === "system" ||
+  value === "light" ||
+  value === "dark" ||
+  value === "custom";
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<ThemeMode>("system");
+  const [customAccent, setCustomAccent] = useState("#42d6c5");
+  const [themeReady, setThemeReady] = useState(false);
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("cloudora-theme");
+    const savedAccent = localStorage.getItem("cloudora-accent");
+
+    if (isThemeMode(savedTheme)) setTheme(savedTheme);
+
+    if (savedAccent && /^#[0-9a-fA-F]{6}$/.test(savedAccent)) {
+      setCustomAccent(savedAccent);
+    }
+
+    setThemeReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!themeReady) return;
+
+    const root = document.documentElement;
+    const preference = window.matchMedia("(prefers-color-scheme: light)");
+
+    const applyTheme = () => {
+      const resolvedTheme =
+        theme === "system"
+          ? preference.matches ? "light" : "dark"
+          : theme === "custom" ? "dark" : theme;
+
+      const activeAccent =
+        theme === "custom"
+          ? customAccent
+          : resolvedTheme === "light" ? "#087f78" : "#42d6c5";
+
+      root.dataset.theme = theme === "custom" ? "custom" : resolvedTheme;
+      root.style.setProperty("--accent", activeAccent);
+      root.style.setProperty("--accent-dark", activeAccent);
+
+      localStorage.setItem("cloudora-theme", theme);
+      localStorage.setItem("cloudora-accent", customAccent);
+    };
+
+    applyTheme();
+
+    if (theme === "system") {
+      preference.addEventListener("change", applyTheme);
+    }
+
+    return () => preference.removeEventListener("change", applyTheme);
+  }, [theme, customAccent, themeReady]);
 
   const [enquiryStatus, setEnquiryStatus] = useState<
     "idle" | "sending" | "success" | "error"
@@ -266,6 +323,37 @@ export default function Home() {
             <a className="nav-cta" href="#contact" onClick={closeMenu}>
               Start a project <span>↗</span>
             </a>
+
+            <div className="theme-controls">
+              <label className="theme-label" htmlFor="cloudora-theme">
+                Theme
+              </label>
+
+              <select
+                id="cloudora-theme"
+                className="theme-select"
+                value={theme}
+                onChange={(event) => setTheme(event.target.value as ThemeMode)}
+                aria-label="Choose website theme"
+              >
+                <option value="system">System</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="custom">Custom</option>
+              </select>
+
+              {theme === "custom" && (
+                <label className="theme-color-label">
+                  <span>Accent</span>
+                  <input
+                    type="color"
+                    value={customAccent}
+                    aria-label="Choose custom accent color"
+                    onChange={(event) => setCustomAccent(event.target.value)}
+                  />
+                </label>
+              )}
+            </div>
           </nav>
         </div>
       </header>
@@ -1023,3 +1111,4 @@ export default function Home() {
     </main>
   );
 }
+

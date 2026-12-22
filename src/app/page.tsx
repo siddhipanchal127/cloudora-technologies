@@ -227,16 +227,20 @@ export default function Home() {
   const [themeReady, setThemeReady] = useState(false);
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("cloudora-theme");
-    const savedAccent = localStorage.getItem("cloudora-accent");
+    const timeoutId = window.setTimeout(() => {
+      const savedTheme = localStorage.getItem("cloudora-theme");
+      const savedAccent = localStorage.getItem("cloudora-accent");
 
-    if (isThemeMode(savedTheme)) setTheme(savedTheme);
+      if (isThemeMode(savedTheme)) setTheme(savedTheme);
 
-    if (savedAccent && /^#[0-9a-fA-F]{6}$/.test(savedAccent)) {
-      setCustomAccent(savedAccent);
-    }
+      if (savedAccent && /^#[0-9a-fA-F]{6}$/.test(savedAccent)) {
+        setCustomAccent(savedAccent);
+      }
 
-    setThemeReady(true);
+      setThemeReady(true);
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, []);
 
   useEffect(() => {
@@ -1111,4 +1115,5 @@ export default function Home() {
     </main>
   );
 }
+
 
